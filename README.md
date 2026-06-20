@@ -7,6 +7,15 @@ Aplicação de terminal para manter um cadastro simples de clientes em memória.
 - Java 17
 - `ArrayList` para armazenamento dos dados
 
+## Funcionalidades
+
+- Cadastrar cliente
+- Listar todos os clientes
+- Buscar cliente por ID
+- Atualizar cliente
+- Remover cliente
+- Validar campos obrigatórios e IDs
+
 ## Estrutura
 
 ```text
@@ -20,10 +29,12 @@ src/br/com/cadastroclientes/
 
 ## Como executar
 
+É necessário ter o JDK 17 ou uma versão mais recente instalado.
+
 Compile os arquivos:
 
 ```bash
-javac -d out src/br/com/cadastroclientes/Main.java src/br/com/cadastroclientes/model/Cliente.java src/br/com/cadastroclientes/service/ClienteService.java
+javac -encoding UTF-8 -d out src/br/com/cadastroclientes/Main.java src/br/com/cadastroclientes/model/Cliente.java src/br/com/cadastroclientes/service/ClienteService.java
 ```
 
 Execute a aplicação:
@@ -49,5 +60,23 @@ Telefone: 11999999999
 Cliente cadastrado com ID 1.
 ```
 
-Os dados ficam disponíveis apenas durante a execução do programa.
+Exemplo de busca:
 
+```text
+Escolha uma opção: 3
+ID do cliente: 1
+Cliente{id=1, nome='Maria Silva', email='maria@example.com', telefone='11999999999'}
+```
+
+Exemplo de atualização:
+
+```text
+Escolha uma opção: 4
+ID do cliente: 1
+Novo nome: Maria Souza
+Novo email: maria.souza@example.com
+Novo telefone: 11988888888
+Cliente atualizado.
+```
+
+Os dados ficam disponíveis apenas durante a execução do programa.

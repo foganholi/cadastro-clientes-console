@@ -3,7 +3,6 @@ package br.com.cadastroclientes.service;
 import br.com.cadastroclientes.model.Cliente;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,16 +18,18 @@ public class ClienteService {
     }
 
     public List<Cliente> listar() {
-        return Collections.unmodifiableList(clientes);
+        return List.copyOf(clientes);
     }
 
     public Optional<Cliente> buscarPorId(int id) {
+        validarId(id);
         return clientes.stream()
                 .filter(cliente -> cliente.getId() == id)
                 .findFirst();
     }
 
     public boolean atualizar(int id, String nome, String email, String telefone) {
+        validarId(id);
         validarCampos(nome, email, telefone);
         Optional<Cliente> clienteEncontrado = buscarPorId(id);
 
@@ -44,6 +45,7 @@ public class ClienteService {
     }
 
     public boolean remover(int id) {
+        validarId(id);
         return clientes.removeIf(cliente -> cliente.getId() == id);
     }
 
@@ -56,5 +58,10 @@ public class ClienteService {
     private boolean campoVazio(String valor) {
         return valor == null || valor.isBlank();
     }
-}
 
+    private void validarId(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("O ID deve ser maior que zero.");
+        }
+    }
+}
